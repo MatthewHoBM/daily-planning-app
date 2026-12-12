@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Daily Planning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Daily Planning">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#12312B">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    html, body { margin: 0; height: 100%; background: #12312B; }
+    body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+    #fallback { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+      font: 600 13px -apple-system, sans-serif; color: #12312B; background: #F4F1EA;
+      padding: 8px 12px; border-radius: 18px; text-decoration: none; opacity: .85; }
+  </style>
+</head>
+<body>
+  <!-- Daily Planning board (Dashboard AMS deployment) -->
+  <iframe id="board" src="https://script.google.com/a/macros/upway.shop/s/AKfycbwCbfm6b_V6Br5kP7CdeR9A-n7Urk1kwdIbmLNQ9uTDC7ecumagBEX-wguVoKpCrBt16Q/exec" allow="clipboard-write"></iframe>
+  <!-- Shown in case Google sign-in is blocked inside the frame: opens the board directly -->
+  <a id="fallback" href="https://script.google.com/a/macros/upway.shop/s/AKfycbwCbfm6b_V6Br5kP7CdeR9A-n7Urk1kwdIbmLNQ9uTDC7ecumagBEX-wguVoKpCrBt16Q/exec" target="_blank" rel="noopener">Open in Safari</a>
+  <script>
+    // Reload the board when you come back to the app, so the plan is always fresh
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        var f = document.getElementById('board'); f.src = f.src;
+      }
+    });
+    // Hide the fallback button after a few seconds
+    setTimeout(function () { document.getElementById('fallback').style.display = 'none'; }, 6000);
+  </script>
+</body>
+</html>
