@@ -48,7 +48,7 @@ if (mobile && fromHomeScreen) {
   // Opened in the browser: stay on this page so "Add to Home Screen" saves this icon, not Google's.
   document.getElementById('openBoard').href = BOARD;
   document.getElementById('steps').innerHTML = ios
-    ? '<li><a class="prof" href="DailyPlanning.mobileconfig">Get the iPhone app</a> and tap <b>Allow</b></li><li>Open <b>Settings</b> → <b>Profile Downloaded</b> (at the top)</li><li>Tap <b>Install</b>, enter your iPhone passcode, then <b>Install</b> again</li><li>The <b>Daily Planning</b> icon is now on your Home Screen: full screen, no address bar</li>'
+    ? '<li><a class="prof" href="DailyPlanning.mobileconfig" download>Get the iPhone app</a> and tap <b>Allow</b> or <b>Download</b></li><li>If it was downloaded: open the <b>Files</b> app → <b>Downloads</b> → tap <b>DailyPlanning</b></li><li>Open <b>Settings</b> → <b>Profile Downloaded</b> (at the top)</li><li>Tap <b>Install</b>, enter your iPhone passcode, then <b>Install</b> again</li><li>The <b>Daily Planning</b> icon is now on your Home Screen: full screen, no address bar</li>'
     : '<li>Tap <b>⋮</b> at the top right</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b></li><li>Tap <b>Add</b></li>';
   document.getElementById('install').style.display = 'block';
 } else {
