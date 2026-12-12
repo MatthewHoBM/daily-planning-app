@@ -21,6 +21,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff;
 #install h1 { font-size: 24px; margin: 18px 0 6px; }
 #install p { margin: 0 0 24px; opacity: .85; font-size: 15px; }
 #install a.open { display: block; background: #fff; color: #4733FF; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px; border-radius: 14px; margin: 0 auto 28px; max-width: 340px; }
+#install a.prof { color: #fff; font-weight: 700; }
 #install ol { text-align: left; max-width: 340px; margin: 0 auto; padding: 16px 16px 16px 36px; background: rgba(255,255,255,.14); border-radius: 14px; font-size: 15px; line-height: 1.7; }
 </style>
 </head>
@@ -47,7 +48,7 @@ if (mobile && fromHomeScreen) {
   // Opened in the browser: stay on this page so "Add to Home Screen" saves this icon, not Google's.
   document.getElementById('openBoard').href = BOARD;
   document.getElementById('steps').innerHTML = ios
-    ? '<li>Tap <b>Share</b> (the square with the arrow)</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>'
+    ? '<li><a class="prof" href="DailyPlanning.mobileconfig">Get the iPhone app</a> and tap <b>Allow</b></li><li>Open <b>Settings</b> → <b>Profile Downloaded</b> (at the top)</li><li>Tap <b>Install</b>, enter your iPhone passcode, then <b>Install</b> again</li><li>The <b>Daily Planning</b> icon is now on your Home Screen: full screen, no address bar</li>'
     : '<li>Tap <b>⋮</b> at the top right</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b></li><li>Tap <b>Add</b></li>';
   document.getElementById('install').style.display = 'block';
 } else {
